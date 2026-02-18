@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DES 16-Round Trace</title>
+    <style>
+        body { margin: 0; font-family: 'Courier New', monospace; background: #f0f2f5; }
+        #splash { position: fixed; inset: 0; background: #1e40af; color: white; display: flex; justify-content: center; align-items: center; z-index: 100; }
+        .container { max-width: 850px; margin: 40px auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .input-row { display: flex; gap: 15px; margin-bottom: 20px; }
+        input { flex: 1; padding: 12px; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
+        button { padding: 15px; border: none; border-radius: 8px; cursor: pointer; color: white; font-weight: bold; width: 100%; margin-bottom: 10px; }
+        .btn-encrypt { background: #2563eb; }
+        .btn-clear { background: #ef4444; }
+        .step-card { border-left: 5px solid #2563eb; background: #f8fafc; padding: 15px; margin-bottom: 15px; border-radius: 4px; }
+        .step-title { font-weight: bold; color: #1e40af; margin-bottom: 10px; display: block; text-decoration: underline; }
+        .step-detail { line-height: 1.6; color: #334155; }
+        
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=1.1">
+</head>
+<body>
+    <div id="splash"><h1>Welcome to DES</h1></div>
+
+    <div class="container" id="main" style="display:none;">
+        <h2 style="font-family: sans-serif;">Data Encryption Standard Algorithm</h2>
+        <form action="/encrypt" method="post">
+            <div class="input-row">
+                <input type="text" name="plaintext" placeholder="Plaintext (8 bits)" required maxlength="8">
+                <input type="text" name="key" placeholder="Key (10 bits)" required maxlength="10">
+            </div>
+            <button type="submit" class="btn-encrypt">Encrypt & Generate 16-Round Trace</button>
+            <button type="button" class="btn-clear" onclick="window.location.href='/'">Clear Everything</button>
+        </form>
+
+        {% if results %}
+        <div style="margin-top: 30px;">
+            {% for step in results %}
+            <div class="step-card">
+                <span class="step-title">{{ step.title }}</span>
+                <div class="step-detail">{{ step.detail | safe }}</div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        setTimeout(() => {
+            document.getElementById('splash').style.display = 'none';
+            document.getElementById('main').style.display = 'block';
+        }, 2000);
+    </script>
+</body>
+</html>
